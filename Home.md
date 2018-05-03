@@ -331,7 +331,7 @@ Show code for plotting full dataset.
 sp::plot(NAFOSubunits)
 ```
 
-![NAFOSubunits Full Extent](images/utils_NAFOsubunits.png)
+![NAFOSubunits Full Extent](images/utils_NAFOSubunits.png)
 
 Show code for plotting detailed extent (with labels) 
 ```R
@@ -344,7 +344,7 @@ sp::plot(NAFOSubunits)
 library(maptools)
 invisible(text(maptools::getSpPPolygonsLabptSlots(NAFOSubunits), labels=as.character(NAFOSubunits$NAFO_BEST), cex=1.0))
 ```
-![NAFOSubunits Detailed View (labelled by NAFO_BEST)](images/utils_NAFOsubunitsDet.png)
+![NAFOSubunits Detailed View (labelled by NAFO_BEST)](images/utils_NAFOSubunitsDet.png)
 
 ### grid2Min
 This is a SpatialPolygonsDataFrame of 2min grid cells for the Maritimes region.  This grid is often used when aggregating data.   
@@ -368,4 +368,4 @@ sp::plot(NAFOSubunits, add=T, border="blue") #add the NAFO areas for context and
 
 It should be noted that in the 2 min grid squares were intentionally constructed so that they did *NOT### overlap lines of longitude and latitude. Since data is often reported to the nearest degree or minute, the offset grid ensures that these common values fall into the appropriate cell, and is not subject to "edge effects" that sometime occur when spatial data lands on a line.  Below, crosshairs indicate the intersections of the minutes of longitude and latitude. 
 
-![grid2Min Detailed View (with blue coastline and red graticulue)](images/utils_Grid2MinDetGraticule.png)
+![grid2Min Detailed View (with blue coastline and red graticule)](images/utils_Grid2MinDetGraticule.png)
