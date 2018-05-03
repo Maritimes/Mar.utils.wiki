@@ -143,15 +143,11 @@ This function takes a df with coordinate fields in decimal degrees, and overlays
 ### make_isdb_tracks.r
 This function takes a df of the isdb data (including fields FISHSET_ID and LAT1:LAT4 and LONG1:LONG4) and makes a spatialLinesDataFrame which can be plotted.If selected, it can also QC them. Each line will have the following columns in the resulting data frame:
 
-	* FISHSET_ID This uniquely identifies a set
-
-	* QCPOS This field identifies potential issues with the line - including NA positions, positions that are "0", incorrect hemisphere, or impossible coordinates
-
-	* QCTIME This field identifies potential issues with the timing of the vertices making up the line. For example, P2 should occur after P1, and 2 vertices cannot occur simultaneously. Sets less than 5 min or greater than 24 hr are also noted
-
-	* LEN_KM This field shows the calculated distance of the resultant line in kms
-
-	* N_VALID_VERT This field shows how many vertices appear correct after NAs, 0s and othe problematic values have been dropped
+* FISHSET_ID This uniquely identifies a set
+* QCPOS This field identifies potential issues with the line - including NA positions, positions that are "0", incorrect hemisphere, or impossible coordinates
+* QCTIME This field identifies potential issues with the timing of the vertices making up the line. For example, P2 should occur after P1, and 2 vertices cannot occur simultaneously. Sets less than 5 min or greater than 24 hr are also noted
+* LEN_KM This field shows the calculated distance of the resultant line in kms
+* N_VALID_VERT This field shows how many vertices appear correct after NAs, 0s and othe problematic values have been dropped
 
 ```R
 #to simply plot the tracks, you can do this
@@ -192,6 +188,7 @@ usepkg chosen | test$usepkg | test$channel | test$thecmd
  `test=make_oracle_cxn(usepkg = 'rodbc')`|'rodbc|"RODBC"|sqlQuery
  `test=make_oracle_cxn(usepkg = 'roracle')`|'roracle'|"OraConnection"| dbGetQuery
 
+#### RODBC
 ```R
 > test=make_oracle_cxn(usepkg = 'rodbc')
 Oracle Username: username
@@ -209,8 +206,11 @@ Successfully connected to Oracle via RODBC
 > test$thecmd(test$channel,"SELECT * FROM dual")
   DUMMY
 1     X
+````
 
-#try ROracle, but send the credentials
+#### ROracle
+````R
+#send the credentials
 > test2=make_oracle_cxn(usepkg = 'roracle',fn.oracle.username = "username",fn.oracle.password = "password",fn.oracle.dsn = "PTRAN")
 
 Successfully connected to Oracle via ROracle
@@ -308,12 +308,12 @@ VR_NUMBER LATITUDE LONGITUDE   POSITION_UTC_DATE SPEED_KNOTS         UPDATE_DATE
 11112 41.350000 -63.13833 2010-06-15 00:17:36          NA 2012-03-23 16:47:21 Special Area 1 1525361819_11112_1
 11112 41.340000 -65.13583 2010-06-15 00:47:53          NA 2012-03-23 16:47:24 Special Area 1 1525361819_11112_1
 11113 42.920000 -65.13950 2010-06-15 01:00:00          NA 2012-03-23 16:48:07                                          <NA> 1525361819_11113_1
-# the VR_NUMBERS and positions have all bee changed to silly values
+# the VR_NUMBERS and positions have all been changed to silly values
 ```
 
 ## Data Sets
 
-### NAFOSubunits <a name = "NAFOSubunits">
+### NAFOSubunits <a name = "NAFOSubunits"></a>
 This is a SpatialPolygonsDataFrame of the NAFO divisions.  It is derived from the file that was available on the VDC.  The primary fields of interest are NAFO_1, NAFO_2, NAFO_3 and NAFO_BEST.  NAFO_BEST is always populated with the most detailed NAFO subunit possible, while the _1, _2 and _3 in the names of the other columns essentially refer to how many characters exist in each field following the integer.
 
 ```R
@@ -364,8 +364,8 @@ sp::plot(grid2Min)
 # add the nafo subunits for context
 sp::plot(NAFOSubunits, add=T, border="blue") #add the NAFO areas for context and relative size
 ```
-![grid2Min Detailed View (with blue coastline)](images/utils_grid2MinDet.png)
+![grid2Min Detailed View (with blue coastline)](images/utils_Grid2MinDet.png)
 
 It should be noted that in the 2 min grid squares were intentionally constructed so that they did *NOT### overlap lines of longitude and latitude. Since data is often reported to the nearest degree or minute, the offset grid ensures that these common values fall into the appropriate cell, and is not subject to "edge effects" that sometime occur when spatial data lands on a line.  Below, crosshairs indicate the intersections of the minutes of longitude and latitude. 
 
-![grid2Min Detailed View (with blue coastline and red graticulue)](images/utils_grid2MinDetGraticule.png)
+![grid2Min Detailed View (with blue coastline and red graticulue)](images/utils_Grid2MinDetGraticule.png)
