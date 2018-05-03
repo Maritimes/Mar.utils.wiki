@@ -180,7 +180,7 @@ plot(make_isdb_tracks(isdb.df=ISSETPROFILE_WIDE))
 2233  666679398                     Zero_Len Line 0.0000000           NA
 2234  666682028                                   0.4586141            2
 ```
-![Plotted ISDB sets](images/isdbSets.PNG)
+![Plotted ISDB sets](images/isdbSets.png)
 
 ### make_oracle_cxn.r
 This function facilitates creating a connection to Oracle, and allows connection via RODBC or ROracle, depending on the value of usepkg. Credentials can be passed directly to the function, but if they're left blank, the function will prompt you.
