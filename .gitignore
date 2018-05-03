@@ -1,0 +1,12 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+#shp files
+*.shp
+*.dbf
+*.shx
+*.prj
+*.lock
+
+*.csv
