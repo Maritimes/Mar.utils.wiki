@@ -29,12 +29,12 @@ Since no shapefile was supplied as `agg.poly.shp`, [NAFOSubunits](#NAFOSubunits)
 
 Example Image | Description
 :--------------------------------------:|:--------------------------------------
-![Data All](images/redfishAll.png) | As an example, imagine the data on the left had sensitivity issues (it's actually non-sensitive RV survey data for redfish).  <br>Now pretend that "MISSION" and "SETNO" are sensitive, personally-identifiable fields (like "LICENCE_NUMBER" and "VRN").  We want to share the data, but we have to make sure that we have enough different values of "MISSION" and "SETNO" in any given area so that no one can figure out which data is attributable to which "MISSION" or "SETNO".|
-![Screened Data](images/redfishScreen.png)|   If we run the code shown above this table, we get two shapefiles.  The original data points are still there, albeit faded.  Also shown is "screened_areas\*.shp", and it is symbolized by "CAN_SHOW".  <br><br>Open areas have "CAN_SHOW=YES"<br>Orange, hashed areas have "CAN_SHOW=NO" <br>Greyed areas had no data.  <br>Polygon labels show the different NAFO areas, and in brackets, the number of unique, private records within each (i.e. "TOTUNIQUE").
-![Screened Data (Table)](images/screenData.png)|    On the left is a snippet of the attributes of the "screened_areas*.shp" shown above. In it, you can see: <br><br>The MEAN, COUNT and SUM values for each of the `agg.fields`; <br>the number of unique values for each of the `sens.fields`;<br>"TOTUNIQUE", showing the minimum number of all of the `sens.fields`;and<br>"CAN_SHOW", showing whether or not data from within this polygon can be aggregated and displayed.
-![Gridded Data](images/redfishGridded.png)|   The second shapefile created is "2MinGrid\*.shp".  This is the original point data gridded to 2 min squares *for those areas where data is allowed to be shown* (i.e. "CAN_SHOW = Y" in screened_areas\*.shp). In th eexample on the left, the grid cells are coloured by the field "TOTNO_SUM", one of the fields calculated from an `agg.field`. <br><br>Note that no gridded data can be seen in the areas that were shown "CAN_SHOW=NO" (i.e. the orange, hashed areas).
-![Gridded Data (Detail)](images/redfishGriddedDetail.png)|   Zooming in on the "2MinGrid\*.shp" shows how grid cells are not even generated for those polygon areas where "CAN_SHOW = N".
-![Gridded Data (Table)](images/2MinGridData.png)|   The table on the left shows the fields that are available for each grid cell - again, note that the fields available are calculated from the fields identified in `agg.field`.
+![Data All](images/utils_redfishAll.png) | As an example, imagine the data on the left had sensitivity issues (it's actually non-sensitive RV survey data for redfish).  <br>Now pretend that "MISSION" and "SETNO" are sensitive, personally-identifiable fields (like "LICENCE_NUMBER" and "VRN").  We want to share the data, but we have to make sure that we have enough different values of "MISSION" and "SETNO" in any given area so that no one can figure out which data is attributable to which "MISSION" or "SETNO".|
+![Screened Data](images/utils_redfishScreen.png)|   If we run the code shown above this table, we get two shapefiles.  The original data points are still there, albeit faded.  Also shown is "screened_areas\*.shp", and it is symbolized by "CAN_SHOW".  <br><br>Open areas have "CAN_SHOW=YES"<br>Orange, hashed areas have "CAN_SHOW=NO" <br>Greyed areas had no data.  <br>Polygon labels show the different NAFO areas, and in brackets, the number of unique, private records within each (i.e. "TOTUNIQUE").
+![Screened Data (Table)](images/utils_screenData.png)|    On the left is a snippet of the attributes of the "screened_areas*.shp" shown above. In it, you can see: <br><br>The MEAN, COUNT and SUM values for each of the `agg.fields`; <br>the number of unique values for each of the `sens.fields`;<br>"TOTUNIQUE", showing the minimum number of all of the `sens.fields`;and<br>"CAN_SHOW", showing whether or not data from within this polygon can be aggregated and displayed.
+![Gridded Data](images/utils_redfishGridded.png)|   The second shapefile created is "2MinGrid\*.shp".  This is the original point data gridded to 2 min squares *for those areas where data is allowed to be shown* (i.e. "CAN_SHOW = Y" in screened_areas\*.shp). In th eexample on the left, the grid cells are coloured by the field "TOTNO_SUM", one of the fields calculated from an `agg.field`. <br><br>Note that no gridded data can be seen in the areas that were shown "CAN_SHOW=NO" (i.e. the orange, hashed areas).
+![Gridded Data (Detail)](images/utils_redfishGriddedDetail.png)|   Zooming in on the "2MinGrid\*.shp" shows how grid cells are not even generated for those polygon areas where "CAN_SHOW = N".
+![Gridded Data (Table)](images/utils_2MinGridData.png)|   The table on the left shows the fields that are available for each grid cell - again, note that the fields available are calculated from the fields identified in `agg.field`.
 
 ### df_to_sp.r
 This function takes a dataframe and converts in to a SpatialPointsDataframe.
@@ -60,7 +60,7 @@ Formal class 'SpatialPointsDataFrame' [package "sp"] with 5 slots
 ...
 >sp::plot(data_sp)
 ```
-![Simple SpatialPointsDataFrame](images/simpleSp.png)
+![Simple SpatialPointsDataFrame](images/utils_simpleSp.png)
 
 ### df_qc_spatial.r
 This function identifies points that aren't in the northern hemisphere (i.e. LAT between 0 and 90) and aren't in the western hemisphere (i.e. LON between 0 and 180). By default, it returns the "good" points, but the "return.bad" flag allows it to return only the "bad" points. Southern hemisphere points are not technically invalid, but for Maritimes pruposes, they should never come up.
@@ -180,7 +180,7 @@ plot(make_isdb_tracks(isdb.df=ISSETPROFILE_WIDE))
 2233  666679398                     Zero_Len Line 0.0000000           NA
 2234  666682028                                   0.4586141            2
 ```
-![Plotted ISDB sets](images/isdbSets.png)
+![Plotted ISDB sets](images/utils_isdbSets.png)
 
 ### make_oracle_cxn.r
 This function facilitates creating a connection to Oracle, and allows connection via RODBC or ROracle, depending on the value of usepkg. Credentials can be passed directly to the function, but if they're left blank, the function will prompt you.
@@ -236,7 +236,7 @@ While making segments, you can also generate a shapefile of all of the positions
 ```R
 > segments = makeSegments(data, objField = "MISSION", seqField = "SETNO",lat.field = "LATITUDE", lon.field = "LONGITUDE")
 ```
-![Missions shown as segments](images/makeSegments.png)
+![Missions shown as segments](images/utils_makeSegments.png)
 
 ### prepare_shape_fields.r
 Shapefiles are limited in the naming conventions of the fields - they can only be 10 characters, and must be devoid of special characters that are allowed in R. This function attempts to ensure that the shortened names that result from calls to writeOGR() can still be understood and are not simply truncated.
@@ -281,7 +281,7 @@ vms = VMSGetRecs(dateStart = '2010-06-15 00:00:00',dateEnd = '2010-06-15 12:00:0
 # makeSegments() is ideal for plotting this kind of data (or turning it into shapefiles)
 > vmsSegs = makeSegments(df_qc_spatial(vms), objField = "VR_NUMBER", seqField = "POSITION_UTC_DATE", lat.field = "LATITUDE", lon.field="LONGITUDE")
 ```
-![VMS shown as segments](images/vms.png)
+![VMS shown as segments](images/utils_vms.png)
 
 To get fancier, you can even ask it to only return VMS data that lies within a certain spatial area, and in such cases, it's useful to add an `hrBuffer`, which adds data from the surrounding hours.  This gives some context to what the vessel was doing around the time it was crossing the area of interest.  If your area shapefile has multiple polygons, the value for `shp.field` will be tacked onto your returned data so you know which polygon a particular vessel was in.
 
@@ -294,7 +294,7 @@ vms5Z9Segs = makeSegments(vms5Z9, objField = "VR_NUMBER", seqField = "POSITION_U
 ```
 No hour buffer (hrBuffer = 0) | No hour buffer (hrBuffer = 2) | No hour buffer (hrBuffer = 10) | 
 ---------------------------|---------------------------|---------------------------
-![VMS for area, hrBuffer = 0](images/vms00.png) | ![VMS for area, hrBuffer = 2](images/vms02.png) | ![VMS for area, hrBuffer = 10](images/vms10.png)
+![VMS for area, hrBuffer = 0](images/utils_vms00.png) | ![VMS for area, hrBuffer = 2](images/utils_vms02.png) | ![VMS for area, hrBuffer = 10](images/utils_vms10.png)
 
 Additionally, a vector or VRNs can be provided to limit the results to certain vessels.  In the interest of privacy, I'm not putting up an example of that, but the if you wanted the tracks of a particular fleet as it related to particular polygons, you might do:
 
@@ -331,7 +331,7 @@ Show code for plotting full dataset.
 sp::plot(NAFOSubunits)
 ```
 
-![NAFOSubunits Full Extent](images/NAFOsubunits.png)
+![NAFOSubunits Full Extent](images/utils_NAFOsubunits.png)
 
 Show code for plotting detailed extent (with labels) 
 ```R
@@ -344,14 +344,14 @@ sp::plot(NAFOSubunits)
 library(maptools)
 invisible(text(maptools::getSpPPolygonsLabptSlots(NAFOSubunits), labels=as.character(NAFOSubunits$NAFO_BEST), cex=1.0))
 ```
-![NAFOSubunits Detailed View (labelled by NAFO_BEST)](images/NAFOsubunitsDet.png)
+![NAFOSubunits Detailed View (labelled by NAFO_BEST)](images/utils_NAFOsubunitsDet.png)
 
 ### grid2Min
 This is a SpatialPolygonsDataFrame of 2min grid cells for the Maritimes region.  This grid is often used when aggregating data.   
 ```R
 sp::plot(grid2Min)
 ```
-![grid2Min Full Extent](images/grid2Min.png)
+![grid2Min Full Extent](images/utils_grid2Min.png)
 
 A smaller extent shows the detail.
 
@@ -364,8 +364,8 @@ sp::plot(grid2Min)
 # add the nafo subunits for context
 sp::plot(NAFOSubunits, add=T, border="blue") #add the NAFO areas for context and relative size
 ```
-![grid2Min Detailed View (with blue coastline)](images/grid2MinDet.png)
+![grid2Min Detailed View (with blue coastline)](images/utils_grid2MinDet.png)
 
 It should be noted that in the 2 min grid squares were intentionally constructed so that they did *NOT### overlap lines of longitude and latitude. Since data is often reported to the nearest degree or minute, the offset grid ensures that these common values fall into the appropriate cell, and is not subject to "edge effects" that sometime occur when spatial data lands on a line.  Below, crosshairs indicate the intersections of the minutes of longitude and latitude. 
 
-![grid2Min Detailed View (with blue coastline and red graticulue)](images/grid2MinDetGraticule.png)
+![grid2Min Detailed View (with blue coastline and red graticulue)](images/utils_grid2MinDetGraticule.png)
