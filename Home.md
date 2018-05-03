@@ -206,10 +206,10 @@ Successfully connected to Oracle via RODBC
 > test$thecmd(test$channel,"SELECT * FROM dual")
   DUMMY
 1     X
-````
+```
 
 #### ROracle
-````R
+```R
 #send the credentials
 > test2=make_oracle_cxn(usepkg = 'roracle',fn.oracle.username = "username",fn.oracle.password = "password",fn.oracle.dsn = "PTRAN")
 
